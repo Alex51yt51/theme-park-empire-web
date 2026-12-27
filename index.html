@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme Park Empire: tu parque de atracciones, de un carrusel a un imperio</title>
+<meta name="description" content="Juego de gestión para PC. Empiezas con un carrusel junto al bosque y llegas a un parque de 120 niveles con 75 atracciones, 420 visitantes con nombre y una ciudad que crece a tu lado.">
+<link rel="canonical" href="https://alex51yt51.github.io/theme-park-empire-web/">
+<meta name="theme-color" content="#0b3b44">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Theme Park Empire">
+<meta property="og:description" content="Este parque es tuyo. Hazlo crecer durante 120 niveles, de un carrusel a un imperio.">
+<meta property="og:url" content="https://alex51yt51.github.io/theme-park-empire-web/">
+<meta property="og:image" content="https://alex51yt51.github.io/theme-park-empire-web/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="letras/Ranchers.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Theme Park Empire", "url": "https://alex51yt51.github.io/theme-park-empire-web/", "image": "https://alex51yt51.github.io/theme-park-empire-web/img/compartir.jpg", "inLanguage": "es", "genre": "Simulación y gestión", "gamePlatform": "PC (Windows)", "playMode": "SinglePlayer", "description": "Juego de gestión de un parque de atracciones que crece durante 120 niveles."}</script>
+</head>
+<body>
+<a class="saltar" href="#juego">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Theme Park Empire</a>
+  <nav aria-label="Secciones">
+    <a href="#juego">El juego</a>
+    <a href="#crece">Crecer</a>
+    <a href="#zonas">Zonas</a>
+    <a href="#catalogo">Atracciones</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#vecinos">Vecinos</a>
+    <a href="#empresa">Empresa</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <img class="fondo" src="img/portada.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <video class="fondo" id="bucle" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/portada.mp4"></video>
+  <div class="cartel">
+    <h1 class="rotulo">
+      <img src="img/logo-1.webp" alt="Theme Park Empire" width="840" height="672" fetchpriority="high">
+      <img src="img/logo-2.webp" alt="" width="840" height="672" loading="lazy">
+      <img src="img/logo-3.webp" alt="" width="840" height="672" loading="lazy">
+    </h1>
+    <p class="lema">Este parque es tuyo.</p>
+    <p>Empieza con un carrusel y mucho bosque. Dentro de 120 niveles habrá una ciudad entera alrededor.</p>
+    <p class="botones"><a class="boton" href="#trailer">Ver el tráiler</a><a class="boton claro" href="#crece">Ver crecer el parque</a></p>
+    <p class="nota">En desarrollo para PC con Windows</p>
+  </div>
+</section>
+<div class="toldo" aria-hidden="true"></div>
+
+<section class="banda papel" id="juego">
+  <div class="dos">
+    <div>
+      <h2>Aquí no se construye: se mejora</h2>
+      <p>Anselmo ha vendido entradas en la taquilla cuarenta años. Hoy te da las llaves, te enseña lo justo y te deja a los mandos.</p>
+      <p>Haces clic en cualquier cosa del parque y la mejoras. Cumples los objetivos, subes de nivel, compras el terreno de al lado y el mapa crece con atracciones nuevas. Mientras tanto hay que pagar recibos, cuidar a la plantilla, convencer a los vecinos y apagar algún incendio. De los de verdad.</p>
+      <p>Y cuando quieras ver cómo ha quedado, te montas en la montaña rusa, en primera fila.</p>
+    </div>
+    <img src="img/puerta.webp" alt="La puerta del parque, con dos torres de tejado verde y el rótulo Park Empire" width="1280" height="720" loading="lazy">
+  </div>
+  <dl class="cifras">
+    <div><dt>niveles</dt><dd>120</dd></div>
+    <div><dt>atracciones</dt><dd>75</dd></div>
+    <div><dt>visitantes con cara, nombre y humor propios</dt><dd>420</dd></div>
+    <div><dt>vecinos que no se quieren ir</dt><dd>18</dd></div>
+    <div><dt>negocios que comprar</dt><dd>17</dd></div>
+  </dl>
+</section>
+
+<section class="crece" id="crece">
+  <figure>
+    <img id="foto-a" src="img/nivel-001.webp" alt="El parque visto desde el aire" width="1600" height="900" loading="lazy">
+    <img id="foto-b" src="img/nivel-001.webp" alt="" width="1600" height="900" loading="lazy" class="oculta">
+  </figure>
+  <div class="mandos">
+    <div class="letrero">
+      <h2>De un carrusel a un imperio</h2>
+      <p>Mueve el control: es el mismo parque, desde el mismo sitio.</p>
+    </div>
+    <div class="palanca">
+      <label for="nivel">Nivel <output id="num" for="nivel">1</output></label>
+      <input type="range" id="nivel" min="1" max="120" value="1">
+      <button class="boton" id="crecer" type="button">Ver crecer el parque</button>
+    </div>
+    <div class="parte" id="parte">
+      <p class="titulo" id="titulo">«Abre las puertas»</p>
+      <p id="nuevo">Llegan: Entrada, Caminos, Jardines, Carrusel Real, Perritos Don Leo, Aseos, Aparcamiento</p>
+      <p class="metros"><b id="metros">1.120 m²</b> de parque <span id="foto-de"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="banda noche" id="trailer">
+  <h2>El tráiler</h2>
+  <video controls preload="none" playsinline poster="img/cohete.webp" width="1920" height="1080">
+    <source src="media/trailer.mp4" type="video/mp4">
+    Tu navegador no puede reproducir el vídeo. <a href="media/trailer.mp4">Descárgalo aquí</a>.
+  </video>
+  <p class="pie">1 minuto y 14 segundos, grabado dentro del juego. Música: <a href="https://www.scottbuckley.com.au/library/inflection/">«Inflection», de Scott Buckley</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, recortada y mezclada con efectos.</p>
+</section>
+
+<section class="banda papel" id="hacer">
+  <h2>Lo que haces en un día cualquiera</h2>
+  <div class="tareas">
+    <article class="ancha"><img src="img/mini-captura-2.webp" alt="Panel del Carrusel Real con su nivel, su precio y el botón Mejorar" width="800" height="450" loading="lazy"><h3>Mejorar cada detalle</h3><p>Todo sube de nivel y se nota: más luces, más adornos, trazados más altos. Con cada mejora cabe más gente o se cobra más.</p></article>
+    <article><img src="img/riel.webp" alt="Vista desde el vagón de una montaña rusa a punto de caer" width="1280" height="720" loading="lazy"><h3>Subirte tú</h3><p>Vive la montaña rusa en primera fila, con la caída delante.</p></article>
+    <article><img class="centro" src="img/vecina.webp" alt="Conversación con Doña Encarna sobre la venta de su casa" width="1280" height="720" loading="lazy"><h3>Tomar café con quien no vende</h3><p>Para crecer hace falta terreno, y en algunos vive alguien. Puedes ofrecer dinero, hacer favores o ganarte su cariño.</p></article>
+    <article><img class="derecha" src="img/cuentas.webp" alt="Panel de la empresa con la fama y los recibos" width="1280" height="720" loading="lazy"><h3>Cuadrar las cuentas</h3><p>Luz, agua, impuestos y nóminas. Se puede aplazar un pago dos meses; después llega el juzgado con el precinto.</p></article>
+    <article><img src="img/desfile.webp" alt="Un pato gigante encabeza el gran desfile entre el público" width="1280" height="720" loading="lazy"><h3>Montar una fiesta</h3><p>Festivales que pagas tú, y otras cosas que pasan solas: un desfile, un famoso, una pedida de mano en la noria.</p></article>
+    <article class="ancha"><img src="img/tormenta.webp" alt="Los rayos caen sobre la Torre del Rayo durante una tormenta" width="1280" height="720" loading="lazy"><h3>Salir del apuro</h3><p>Tormentas, averías, incendios, apagones, carteristas, huelgas y piratas informáticos. La central eléctrica, los bomberos, la policía y el hospital son tuyos, y también se mejoran.</p></article>
+  </div>
+</section>
+
+<section class="banda verde" id="zonas">
+  <h2>Doce zonas, una detrás de otra</h2>
+  <p class="entrada">Cada diez niveles el parque estrena paisaje. Pulsa una zona para ver todo lo que tiene.</p>
+  <div class="mosaico">
+<a href="#catalogo" data-zona="1"><img src="img/zona-01.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 1 a 10</span><strong>Parque básico</strong><span>Un carrusel, una noria, un galeón y los primeros gritos.</span></a>
+<a href="#catalogo" data-zona="2"><img src="img/zona-02.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 11 a 20</span><strong>Montañas rusas y restaurantes</strong><span>La primera montaña rusa y mesa para doce.</span></a>
+<a href="#catalogo" data-zona="3"><img src="img/zona-03.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 21 a 30</span><strong>Emergencias y buen tiempo</strong><span>Casa del terror, río bravo y un pulpo de ocho brazos.</span></a>
+<a href="#catalogo" data-zona="4"><img src="img/zona-04.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 31 a 40</span><strong>El gran bulevar del norte</strong><span>Conciertos, máquinas y un martillo que da la vuelta entera.</span></a>
+<a href="#catalogo" data-zona="5"><img src="img/zona-05.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 41 a 50</span><strong>La plaza del castillo</strong><span>El castillo, la pista de hielo y un lago que baila.</span></a>
+<a href="#catalogo" data-zona="6"><img src="img/zona-06.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 51 a 60</span><strong>Mundos perdidos</strong><span>Dinosaurios, una pirámide maldita y el circo.</span></a>
+<a href="#catalogo" data-zona="7"><img src="img/zona-07.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 61 a 70</span><strong>Bahía Corsaria</strong><span>Un faro, un submarino y quince metros de Kraken.</span></a>
+<a href="#catalogo" data-zona="8"><img src="img/zona-08.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 71 a 80</span><strong>Cumbre Blanca</strong><span>Nieve, pingüinos y alguien muy peludo.</span></a>
+<a href="#catalogo" data-zona="9"><img src="img/zona-09.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 81 a 90</span><strong>Desierto de las Mil Luces</strong><span>Camellos, un genio de ocho metros y el gran bazar.</span></a>
+<a href="#catalogo" data-zona="10"><img src="img/zona-10.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 91 a 100</span><strong>Puerto Estelar</strong><span>Una base lunar, un concierto de luz y un cohete.</span></a>
+<a href="#catalogo" data-zona="11"><img src="img/zona-11.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 101 a 110</span><strong>Selva Perdida</strong><span>Lianas, catarata y un gorila que te lleva en la mano.</span></a>
+<a href="#catalogo" data-zona="12"><img src="img/zona-12.webp" alt="" width="1200" height="675" loading="lazy"><span class="tramo">Niveles 111 a 120</span><strong>Valle del Trueno</strong><span>Vapor, rayos de verdad y una máquina del tiempo.</span></a>
+  </div>
+</section>
+
+<section class="banda papel" id="catalogo">
+  <h2>El catálogo completo</h2>
+  <p class="entrada">Las 141 cosas que vas a tener en el parque, con el nivel en el que llegan.</p>
+  <form class="filtros" id="filtros" role="search" hidden>
+    <label class="campo" for="busca">Buscar<input type="search" id="busca" placeholder="Kraken, helados, hotel…" autocomplete="off"></label>
+    <label class="campo" for="zona">Zona<select id="zona"><option value="0">Todas las zonas</option><option value="1">Parque básico (1-10)</option><option value="2">Montañas rusas y restaurantes (11-20)</option><option value="3">Emergencias y buen tiempo (21-30)</option><option value="4">El gran bulevar del norte (31-40)</option><option value="5">La plaza del castillo (41-50)</option><option value="6">Mundos perdidos (51-60)</option><option value="7">Bahía Corsaria (61-70)</option><option value="8">Cumbre Blanca (71-80)</option><option value="9">Desierto de las Mil Luces (81-90)</option><option value="10">Puerto Estelar (91-100)</option><option value="11">Selva Perdida (101-110)</option><option value="12">Valle del Trueno (111-120)</option></select></label>
+    <fieldset><legend>Tipo</legend><label><input type="radio" name="tipo" value="" checked><span>Todo</span></label><label><input type="radio" name="tipo" value="ride"><span>Atracciones</span></label><label><input type="radio" name="tipo" value="shop"><span>Comida y tiendas</span></label><label><input type="radio" name="tipo" value="decor"><span>Decoración</span></label><label><input type="radio" name="tipo" value="staff"><span>Equipo</span></label><label><input type="radio" name="tipo" value="travel"><span>Transporte</span></label><label><input type="radio" name="tipo" value="city"><span>Ciudad</span></label><label><input type="radio" name="tipo" value="infra"><span>Parque</span></label><label><input type="radio" name="tipo" value="service"><span>Servicios</span></label></fieldset>
+  </form>
+  <p class="cuenta" id="cuenta" role="status"></p>
+  <ul class="cosas" id="cosas">
+<li data-tipo="ride" data-zona="1"><div class="foto"><img src="img/cosas/carousel.webp" alt="" loading="lazy"></div><h3>Carrusel Real</h3><p class="nivel">Nivel 1</p><p>Tranquilo y para todos los públicos.</p></li>
+<li data-tipo="shop" data-zona="1"><div class="foto"><img src="img/cosas/hotdog.webp" alt="" loading="lazy"></div><h3>Perritos Don Leo</h3><p class="nivel">Nivel 1</p><p>Quita el hambre.</p></li>
+<li data-tipo="travel" data-zona="1"><div class="foto"><img src="img/cosas/parking.webp" alt="" loading="lazy"></div><h3>Aparcamiento</h3><p class="nivel">Nivel 1</p><p>Aquí llegan las familias en coche. Con más plazas viene más gente.</p></li>
+<li data-tipo="infra" data-zona="1"><div class="foto"><img src="img/cosas/paths.webp" alt="" loading="lazy"></div><h3>Caminos</h3><p class="nivel">Nivel 1</p><p>Con mejor suelo, los visitantes andan más deprisa y se cansan menos.</p></li>
+<li data-tipo="infra" data-zona="1"><div class="foto"><img src="img/cosas/gate.webp" alt="" loading="lazy"></div><h3>Entrada</h3><p class="nivel">Nivel 1</p><p>Una entrada más bonita atrae a más gente, y se puede cobrar más por pasar.</p></li>
+<li data-tipo="infra" data-zona="1"><div class="foto"><img src="img/cosas/garden.webp" alt="" loading="lazy"></div><h3>Jardines</h3><p class="nivel">Nivel 1</p><p>Cada mejora planta más árboles, flores, bancos y farolas por todo el parque.</p></li>
+<li data-tipo="service" data-zona="1"><div class="foto"><img src="img/cosas/toilet.webp" alt="" loading="lazy"></div><h3>Aseos</h3><p class="nivel">Nivel 1</p><p>Imprescindibles si vendes comida y bebida.</p></li>
+<li data-tipo="shop" data-zona="1"><div class="foto"><img src="img/cosas/drinks.webp" alt="" loading="lazy"></div><h3>Refrescos Burbuja</h3><p class="nivel">Nivel 2</p><p>Quita la sed.</p></li>
+<li data-tipo="travel" data-zona="1"><div class="foto"><img src="img/cosas/buses.webp" alt="" loading="lazy"></div><h3>Estación de Autobuses</h3><p class="nivel">Nivel 2</p><p>Trae grupos grandes hasta la misma puerta. Empieza con un microbús y acaba con autobuses de dos pisos.</p></li>
+<li data-tipo="ride" data-zona="1"><div class="foto"><img src="img/cosas/teacups.webp" alt="" loading="lazy"></div><h3>Tazas Locas</h3><p class="nivel">Nivel 3</p><p>Tazas que giran sobre un plato que también gira.</p></li>
+<li data-tipo="staff" data-zona="1"><div class="foto"><img src="img/cosas/cleaning.webp" alt="" loading="lazy"></div><h3>Equipo de Limpieza</h3><p class="nivel">Nivel 3</p><p>Barren lo que la gente tira. La suciedad pone de mal humor a cualquiera.</p></li>
+<li data-tipo="travel" data-zona="1"><div class="foto"><img src="img/cosas/airport.webp" alt="" loading="lazy"></div><h3>Aeropuerto</h3><p class="nivel">Nivel 3</p><p>Aterrizan turistas con más dinero para gastar. De una pista de tierra a un gran aeropuerto.</p></li>
+<li data-tipo="ride" data-zona="1"><div class="foto"><img src="img/cosas/ferris.webp" alt="" loading="lazy"></div><h3>Noria Mirador</h3><p class="nivel">Nivel 4</p><p>Gran capacidad y vistas de todo el parque.</p></li>
+<li data-tipo="staff" data-zona="1"><div class="foto"><img src="img/cosas/mechanics.webp" alt="" loading="lazy"></div><h3>Taller Mecánico</h3><p class="nivel">Nivel 4</p><p>Revisan las atracciones y corren a arreglarlas cuando se averían.</p></li>
+<li data-tipo="travel" data-zona="1"><div class="foto"><img src="img/cosas/taxis.webp" alt="" loading="lazy"></div><h3>Parada de Taxis</h3><p class="nivel">Nivel 4</p><p>Taxis que van y vienen sin parar. También recogen a los viajeros del aeropuerto.</p></li>
+<li data-tipo="city" data-zona="1"><div class="foto"><img src="img/cosas/feria.webp" alt="" loading="lazy"></div><h3>Hotel Feria</h3><p class="nivel">Nivel 4</p><p>Un hotel familiar con torres de carrusel. Los huéspedes pagan cada noche y visitan el parque.</p></li>
+<li data-tipo="shop" data-zona="1"><div class="foto"><img src="img/cosas/icecream.webp" alt="" loading="lazy"></div><h3>Helados Aurora</h3><p class="nivel">Nivel 5</p><p>Quita algo de hambre y sed, y anima.</p></li>
+<li data-tipo="staff" data-zona="1"><div class="foto"><img src="img/cosas/fun.webp" alt="" loading="lazy"></div><h3>Los Animadores</h3><p class="nivel">Nivel 5</p><p>Payasos y malabares para que nadie se enfade ni se ponga triste en las colas.</p></li>
+<li data-tipo="city" data-zona="1"><div class="foto"><img src="img/cosas/tv.webp" alt="" loading="lazy"></div><h3>Canal Feria TV</h3><p class="nivel">Nivel 5</p><p>Tu propia televisión: cuenta lo que pasa en el parque y anuncia tus vídeos con más audiencia.</p></li>
+<li data-tipo="ride" data-zona="1"><div class="foto"><img src="img/cosas/ship.webp" alt="" loading="lazy"></div><h3>Galeón Bravo</h3><p class="nivel">Nivel 6</p><p>Un barco que se balancea cada vez más alto.</p></li>
+<li data-tipo="decor" data-zona="1"><div class="foto"><img src="img/cosas/hr.webp" alt="" loading="lazy"></div><h3>Recursos Humanos</h3><p class="nivel">Nivel 6</p><p>Aquí se contrata, se negocia y se llora un poquito. Con más nivel vienen mejores candidatos y piden menos.</p></li>
+<li data-tipo="decor" data-zona="1"><div class="foto"><img src="img/cosas/fountain.webp" alt="" loading="lazy"></div><h3>Fuente Imperial</h3><p class="nivel">Nivel 7</p><p>Una gran pieza central. Alegra a quien pasa cerca.</p></li>
+<li data-tipo="city" data-zona="1"><div class="foto"><img src="img/cosas/police.webp" alt="" loading="lazy"></div><h3>Comisaría de Policía</h3><p class="nivel">Nivel 7</p><p>Patrullas para atracos y accidentes. Con más nivel llegan antes y cogen a casi todos.</p></li>
+<li data-tipo="ride" data-zona="1"><div class="foto"><img src="img/cosas/tower.webp" alt="" loading="lazy"></div><h3>Torre Vértigo</h3><p class="nivel">Nivel 8</p><p>Caída libre desde 20 metros. Solo para valientes.</p></li>
+<li data-tipo="city" data-zona="1"><div class="foto"><img src="img/cosas/power.webp" alt="" loading="lazy"></div><h3>Central Eléctrica</h3><p class="nivel">Nivel 8</p><p>Tu propia luz: más barata y sin depender de la red de la ciudad. Si se queda corta, hay apagones.</p></li>
+<li data-tipo="city" data-zona="1"><div class="foto"><img src="img/cosas/hospital.webp" alt="" loading="lazy"></div><h3>Hospital</h3><p class="nivel">Nivel 9</p><p>Ambulancias para los accidentes. Cuanto antes llegan, mejor acaba todo.</p></li>
+<li data-tipo="ride" data-zona="1"><div class="foto"><img src="img/cosas/bumper.webp" alt="" loading="lazy"></div><h3>Coches de Choque</h3><p class="nivel">Nivel 10</p><p>Diez coches, una pista y ningún respeto por las normas.</p></li>
+<li data-tipo="decor" data-zona="1"><div class="foto"><img src="img/cosas/bank.webp" alt="" loading="lazy"></div><h3>Banco La Confianza</h3><p class="nivel">Nivel 10</p><p>Con banco, la gente paga con tarjeta y gasta más. A cambio cobra comisión, a veces se cae la línea y hay que llamar.</p></li>
+<li data-tipo="ride" data-zona="2"><div class="foto"><img src="img/cosas/coaster.webp" alt="" loading="lazy"></div><h3>Montaña rusa</h3><p class="nivel">Nivel 11</p><p>Al mejorarla estrena trazados más altos, largos y rápidos.</p></li>
+<li data-tipo="staff" data-zona="2"><div class="foto"><img src="img/cosas/medic.webp" alt="" loading="lazy"></div><h3>Enfermería</h3><p class="nivel">Nivel 11</p><p>Los sanitarios corren con su maletín cuando alguien se marea.</p></li>
+<li data-tipo="shop" data-zona="2"><div class="foto"><img src="img/cosas/restaurant.webp" alt="" loading="lazy"></div><h3>La Buena Mesa</h3><p class="nivel">Nivel 12</p><p>Comida completa para doce personas a la vez.</p></li>
+<li data-tipo="city" data-zona="2"><div class="foto"><img src="img/cosas/water.webp" alt="" loading="lazy"></div><h3>Depósito de Agua</h3><p class="nivel">Nivel 12</p><p>Tu propia agua para fuentes, aseos, bares y hoteles. Si falta, se cierran los grifos.</p></li>
+<li data-tipo="ride" data-zona="2"><div class="foto"><img src="img/cosas/swings.webp" alt="" loading="lazy"></div><h3>Sillas del Viento</h3><p class="nivel">Nivel 13</p><p>Vuelas en círculos por encima del parque.</p></li>
+<li data-tipo="staff" data-zona="2"><div class="foto"><img src="img/cosas/fire.webp" alt="" loading="lazy"></div><h3>Parque de Bomberos</h3><p class="nivel">Nivel 13</p><p>Con manguera y mucha prisa: cuanto antes lleguen, menos se quema.</p></li>
+<li data-tipo="staff" data-zona="2"><div class="foto"><img src="img/cosas/guard.webp" alt="" loading="lazy"></div><h3>Puesto de Seguridad</h3><p class="nivel">Nivel 14</p><p>Buscan a los niños perdidos y persiguen a los carteristas.</p></li>
+<li data-tipo="shop" data-zona="2"><div class="foto"><img src="img/cosas/popcorn.webp" alt="" loading="lazy"></div><h3>Palomitas Pop</h3><p class="nivel">Nivel 15</p><p>Recién hechas. Se huelen desde medio parque.</p></li>
+<li data-tipo="city" data-zona="2"><div class="foto"><img src="img/cosas/oasis.webp" alt="" loading="lazy"></div><h3>Gran Hotel Oasis</h3><p class="nivel">Nivel 15</p><p>Una vela de cristal en medio del lago. Cada mejora la hace más alta.</p></li>
+<li data-tipo="ride" data-zona="2"><div class="foto"><img src="img/cosas/balloon.webp" alt="" loading="lazy"></div><h3>Globo Mirador</h3><p class="nivel">Nivel 16</p><p>Sube despacio hasta ver el parque entero.</p></li>
+<li data-tipo="decor" data-zona="2"><div class="foto"><img src="img/cosas/statue.webp" alt="" loading="lazy"></div><h3>León Dorado</h3><p class="nivel">Nivel 19</p><p>El símbolo de tu imperio.</p></li>
+<li data-tipo="shop" data-zona="3"><div class="foto"><img src="img/cosas/cotton.webp" alt="" loading="lazy"></div><h3>Nubes de Azúcar</h3><p class="nivel">Nivel 22</p><p>Algodón de azúcar más grande que la cabeza de quien lo come.</p></li>
+<li data-tipo="ride" data-zona="3"><div class="foto"><img src="img/cosas/octopus.webp" alt="" loading="lazy"></div><h3>El Pulpo</h3><p class="nivel">Nivel 23</p><p>Ocho brazos que suben, bajan y giran a la vez.</p></li>
+<li data-tipo="service" data-zona="3"><div class="foto"><img src="img/cosas/picnic.webp" alt="" loading="lazy"></div><h3>Merendero</h3><p class="nivel">Nivel 25</p><p>Mesas a la sombra. Quien descansa se queda más rato en el parque.</p></li>
+<li data-tipo="ride" data-zona="3"><div class="foto"><img src="img/cosas/haunted.webp" alt="" loading="lazy"></div><h3>Casa del Terror</h3><p class="nivel">Nivel 26</p><p>Vagonetas, puertas que chirrían y un fantasma con mal despertar.</p></li>
+<li data-tipo="city" data-zona="3"><div class="foto"><img src="img/cosas/imperio.webp" alt="" loading="lazy"></div><h3>Torre Imperio</h3><p class="nivel">Nivel 26</p><p>El hotel más lujoso de la ciudad. Al máximo nivel pasa de doscientos metros.</p></li>
+<li data-tipo="ride" data-zona="3"><div class="foto"><img src="img/cosas/bouncy.webp" alt="" loading="lazy"></div><h3>Castillo Hinchable</h3><p class="nivel">Nivel 27</p><p>Saltos sin parar y zapatos por todas partes.</p></li>
+<li data-tipo="ride" data-zona="3"><div class="foto"><img src="img/cosas/cable.webp" alt="" loading="lazy"></div><h3>Teleférico</h3><p class="nivel">Nivel 28</p><p>Lleva a la gente de una punta a otra del parque, con las mejores vistas.</p></li>
+<li data-tipo="decor" data-zona="3"><div class="foto"><img src="img/cosas/meteo.webp" alt="" loading="lazy"></div><h3>Estación Meteorológica</h3><p class="nivel">Nivel 29</p><p>Avisa del tiempo con más antelación y acorta los cierres por tormenta.</p></li>
+<li data-tipo="ride" data-zona="3"><div class="foto"><img src="img/cosas/flume.webp" alt="" loading="lazy"></div><h3>Río Bravo</h3><p class="nivel">Nivel 30</p><p>Troncos río abajo y una caída que empapa a todos.</p></li>
+<li data-tipo="shop" data-zona="4"><div class="foto"><img src="img/cosas/churros.webp" alt="" loading="lazy"></div><h3>Churrería Doña Pura</h3><p class="nivel">Nivel 31</p><p>Churros recién hechos, con su chocolate.</p></li>
+<li data-tipo="decor" data-zona="4"><div class="foto"><img src="img/cosas/clock.webp" alt="" loading="lazy"></div><h3>Torre del Reloj</h3><p class="nivel">Nivel 31</p><p>Da la hora de verdad. Todo el mundo queda debajo.</p></li>
+<li data-tipo="ride" data-zona="4"><div class="foto"><img src="img/cosas/stage.webp" alt="" loading="lazy"></div><h3>Gran Escenario</h3><p class="nivel">Nivel 33</p><p>Música en directo para veinticuatro personas sentadas.</p></li>
+<li data-tipo="shop" data-zona="4"><div class="foto"><img src="img/cosas/burger.webp" alt="" loading="lazy"></div><h3>Hamburguesas Rayo</h3><p class="nivel">Nivel 34</p><p>Cuatro planchas y ninguna queja.</p></li>
+<li data-tipo="ride" data-zona="4"><div class="foto"><img src="img/cosas/hammer.webp" alt="" loading="lazy"></div><h3>El Martillo</h3><p class="nivel">Nivel 35</p><p>Da la vuelta entera. Quien baja, baja despeinado.</p></li>
+<li data-tipo="ride" data-zona="4"><div class="foto"><img src="img/cosas/arcade.webp" alt="" loading="lazy"></div><h3>Salón Recreativo</h3><p class="nivel">Nivel 36</p><p>Máquinas, luces y premios. Perfecto para cuando llueve.</p></li>
+<li data-tipo="decor" data-zona="4"><div class="foto"><img src="img/cosas/windmill.webp" alt="" loading="lazy"></div><h3>Molino Viejo</h3><p class="nivel">Nivel 37</p><p>Sus aspas giran con el viento que haga ese día.</p></li>
+<li data-tipo="travel" data-zona="4"><div class="foto"><img src="img/cosas/metro.webp" alt="" loading="lazy"></div><h3>Metro del Norte</h3><p class="nivel">Nivel 37</p><p>Una boca de metro en mitad del parque: la gente sale directamente en la zona nueva y no tiene que cruzarlo entero a pie.</p></li>
+<li data-tipo="shop" data-zona="4"><div class="foto"><img src="img/cosas/gifts.webp" alt="" loading="lazy"></div><h3>Tienda de Recuerdos</h3><p class="nivel">Nivel 38</p><p>Peluches, globos y tazas. Nadie se va con las manos vacías.</p></li>
+<li data-tipo="decor" data-zona="4"><div class="foto"><img src="img/cosas/castle.webp" alt="" loading="lazy"></div><h3>Castillo de Cuento</h3><p class="nivel">Nivel 40</p><p>El corazón del parque. Cada noche lanza fuegos artificiales.</p></li>
+<li data-tipo="ride" data-zona="5"><div class="foto"><img src="img/cosas/frisbee.webp" alt="" loading="lazy"></div><h3>Disco Infernal</h3><p class="nivel">Nivel 41</p><p>Un vinilo gigante que gira y se balancea hasta dejarte boca arriba.</p></li>
+<li data-tipo="ride" data-zona="5"><div class="foto"><img src="img/cosas/maze.webp" alt="" loading="lazy"></div><h3>Laberinto de Setos</h3><p class="nivel">Nivel 42</p><p>Fácil entrar. Lo de salir ya es otra historia.</p></li>
+<li data-tipo="ride" data-zona="5"><div class="foto"><img src="img/cosas/karts.webp" alt="" loading="lazy"></div><h3>Karts La Curva</h3><p class="nivel">Nivel 43</p><p>Tres vueltas, diez pilotos y una curva que no perdona.</p></li>
+<li data-tipo="shop" data-zona="5"><div class="foto"><img src="img/cosas/pizza.webp" alt="" loading="lazy"></div><h3>Pizzería Vesubio</h3><p class="nivel">Nivel 44</p><p>El horno es un volcán. La de cuatro quesos, un peligro.</p></li>
+<li data-tipo="ride" data-zona="5"><div class="foto"><img src="img/cosas/simulator.webp" alt="" loading="lazy"></div><h3>Misión Espacial</h3><p class="nivel">Nivel 45</p><p>Dos cápsulas que despegan sin moverse del sitio.</p></li>
+<li data-tipo="ride" data-zona="5"><div class="foto"><img src="img/cosas/slides.webp" alt="" loading="lazy"></div><h3>Toboganes Locos</h3><p class="nivel">Nivel 46</p><p>Tres toboganes, una piscina y ni una excusa para no tirarse.</p></li>
+<li data-tipo="ride" data-zona="5"><div class="foto"><img src="img/cosas/rink.webp" alt="" loading="lazy"></div><h3>Pista de Hielo</h3><p class="nivel">Nivel 47</p><p>Hielo de verdad todo el año. Se aceptan caídas.</p></li>
+<li data-tipo="shop" data-zona="5"><div class="foto"><img src="img/cosas/cafe.webp" alt="" loading="lazy"></div><h3>Café París</h3><p class="nivel">Nivel 47</p><p>Café, cruasán y vistas a la pista de hielo.</p></li>
+<li data-tipo="ride" data-zona="5"><div class="foto"><img src="img/cosas/aquarium.webp" alt="" loading="lazy"></div><h3>Acuario Abisal</h3><p class="nivel">Nivel 48</p><p>Peces de colores, un tiburón y una ballena en el tejado.</p></li>
+<li data-tipo="decor" data-zona="5"><div class="foto"><img src="img/cosas/jets.webp" alt="" loading="lazy"></div><h3>Fuentes Bailarinas</h3><p class="nivel">Nivel 50</p><p>Un lago que baila: casi cien chorros con luces de colores cada noche.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/observatory.webp" alt="" loading="lazy"></div><h3>Observatorio</h3><p class="nivel">Nivel 51</p><p>De noche se ve Saturno. De día, el parque entero.</p></li>
+<li data-tipo="shop" data-zona="6"><div class="foto"><img src="img/cosas/candy.webp" alt="" loading="lazy"></div><h3>La Golosa</h3><p class="nivel">Nivel 51</p><p>Caramelos por kilos. Prohibido contar calorías.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/pyramid.webp" alt="" loading="lazy"></div><h3>Pirámide Maldita</h3><p class="nivel">Nivel 52</p><p>Vagonetas entre faraones, y una maldición con muy mala uva.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/booster.webp" alt="" loading="lazy"></div><h3>La Hélice</h3><p class="nivel">Nivel 53</p><p>Dos góndolas a treinta metros del suelo. Agárrate.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/minigolf.webp" alt="" loading="lazy"></div><h3>Minigolf Pirata</h3><p class="nivel">Nivel 54</p><p>Seis hoyos, un barco encallado y una calavera que se ríe de ti.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/dinos.webp" alt="" loading="lazy"></div><h3>Valle de los Dinosaurios</h3><p class="nivel">Nivel 55</p><p>Safari en todoterreno entre gigantes. El rex solo quiere mirar.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/circus.webp" alt="" loading="lazy"></div><h3>Circo Estelar</h3><p class="nivel">Nivel 56</p><p>Tres pistas bajo la carpa y un equilibrista que nunca baja.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/slingshot.webp" alt="" loading="lazy"></div><h3>El Tirachinas</h3><p class="nivel">Nivel 57</p><p>De cero al cielo en un suspiro.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/ufo.webp" alt="" loading="lazy"></div><h3>¡El Ovni!</h3><p class="nivel">Nivel 58</p><p>Gira, despega y se pone de lado. El piloto es verde.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/zeppelin.webp" alt="" loading="lazy"></div><h3>Dirigible Imperial</h3><p class="nivel">Nivel 59</p><p>Un paseo por el cielo del parque, de punta a punta.</p></li>
+<li data-tipo="ride" data-zona="6"><div class="foto"><img src="img/cosas/bigwheel.webp" alt="" loading="lazy"></div><h3>Gran Rueda Imperial</h3><p class="nivel">Nivel 60</p><p>Más de cuarenta metros de rueda. Se ve desde toda la ciudad.</p></li>
+<li data-tipo="ride" data-zona="7"><div class="foto"><img src="img/cosas/splash.webp" alt="" loading="lazy"></div><h3>Batalla Naval</h3><p class="nivel">Nivel 61</p><p>Seis barcas con cañones de agua, un fuerte que contesta y un galeón hundido. Nadie sale seco.</p></li>
+<li data-tipo="shop" data-zona="7"><div class="foto"><img src="img/cosas/coco.webp" alt="" loading="lazy"></div><h3>Coco Loco</h3><p class="nivel">Nivel 62</p><p>Zumos de fruta dentro de un coco. Con sombrillita, claro.</p></li>
+<li data-tipo="travel" data-zona="7"><div class="foto"><img src="img/cosas/metro2.webp" alt="" loading="lazy"></div><h3>Metro de la Bahía</h3><p class="nivel">Nivel 62</p><p>La línea llega hasta el puerto. Quien venga en metro ya no tiene que cruzar medio parque.</p></li>
+<li data-tipo="ride" data-zona="7"><div class="foto"><img src="img/cosas/parrots.webp" alt="" loading="lazy"></div><h3>Loros Voladores</h3><p class="nivel">Nivel 63</p><p>Doce loros de colores que suben, bajan y discuten entre ellos.</p></li>
+<li data-tipo="shop" data-zona="7"><div class="foto"><img src="img/cosas/tiki.webp" alt="" loading="lazy"></div><h3>La Perla Frita</h3><p class="nivel">Nivel 64</p><p>Pescadito, patatas y mesas con vistas a la bahía.</p></li>
+<li data-tipo="ride" data-zona="7"><div class="foto"><img src="img/cosas/lighthouse.webp" alt="" loading="lazy"></div><h3>Faro del Fin del Mundo</h3><p class="nivel">Nivel 65</p><p>Ciento doce escalones y las mejores vistas de la bahía. De noche barre el parque con su luz.</p></li>
+<li data-tipo="ride" data-zona="7"><div class="foto"><img src="img/cosas/submarine.webp" alt="" loading="lazy"></div><h3>Nautilus</h3><p class="nivel">Nivel 66</p><p>Baja al fondo de la laguna: medusas, un tesoro y algo que mira por la ventana.</p></li>
+<li data-tipo="ride" data-zona="7"><div class="foto"><img src="img/cosas/treehouse.webp" alt="" loading="lazy"></div><h3>Fuerte de los Monos</h3><p class="nivel">Nivel 67</p><p>Cabañas en un árbol gigante, puentes de cuerda y monos que roban gorras.</p></li>
+<li data-tipo="ride" data-zona="7"><div class="foto"><img src="img/cosas/monorail.webp" alt="" loading="lazy"></div><h3>Monorraíl del Norte</h3><p class="nivel">Nivel 68</p><p>Da la vuelta a la bahía por encima de los paseos, sin ruido y sin prisas.</p></li>
+<li data-tipo="ride" data-zona="7"><div class="foto"><img src="img/cosas/kraken.webp" alt="" loading="lazy"></div><h3>El Kraken</h3><p class="nivel">Nivel 69</p><p>Un monstruo de quince metros agita tu barco. No le des de comer.</p></li>
+<li data-tipo="ride" data-zona="8"><div class="foto"><img src="img/cosas/snowglobe.webp" alt="" loading="lazy"></div><h3>La Bola de Nieve</h3><p class="nivel">Nivel 71</p><p>Trineos que giran dentro de una bola de cristal donde siempre nieva.</p></li>
+<li data-tipo="shop" data-zona="8"><div class="foto"><img src="img/cosas/igloo.webp" alt="" loading="lazy"></div><h3>El Iglú Goloso</h3><p class="nivel">Nivel 72</p><p>Chocolate caliente con nubes, hecho por gente con guantes.</p></li>
+<li data-tipo="decor" data-zona="8"><div class="foto"><img src="img/cosas/penguins.webp" alt="" loading="lazy"></div><h3>Colonia de Pingüinos</h3><p class="nivel">Nivel 73</p><p>Catorce pingüinos, un tobogán de hielo y mucha personalidad.</p></li>
+<li data-tipo="ride" data-zona="8"><div class="foto"><img src="img/cosas/bobsled.webp" alt="" loading="lazy"></div><h3>Trineos Locos</h3><p class="nivel">Nivel 74</p><p>Un tubo de hielo con cuatro curvas peraltadas. Los frenos son opcionales.</p></li>
+<li data-tipo="ride" data-zona="8"><div class="foto"><img src="img/cosas/yeti.webp" alt="" loading="lazy"></div><h3>La Guarida del Yeti</h3><p class="nivel">Nivel 75</p><p>Un tren entra en la montaña más alta del parque. Dentro vive alguien muy peludo.</p></li>
+<li data-tipo="shop" data-zona="8"><div class="foto"><img src="img/cosas/refuge.webp" alt="" loading="lazy"></div><h3>Refugio del Abeto</h3><p class="nivel">Nivel 76</p><p>Fondue, chimenea y mantas de cuadros.</p></li>
+<li data-tipo="city" data-zona="8"><div class="foto"><img src="img/cosas/cumbre.webp" alt="" loading="lazy"></div><h3>Hotel Cumbre Dorada</h3><p class="nivel">Nivel 76</p><p>Dos torres unidas por un jardín colgante, con piscina a cien metros del suelo.</p></li>
+<li data-tipo="ride" data-zona="8"><div class="foto"><img src="img/cosas/stunts.webp" alt="" loading="lazy"></div><h3>Arena Explosiva</h3><p class="nivel">Nivel 77</p><p>Motos, saltos y un aro de fuego. Dos funciones por hora y ningún seguro.</p></li>
+<li data-tipo="ride" data-zona="8"><div class="foto"><img src="img/cosas/icepalace.webp" alt="" loading="lazy"></div><h3>Palacio de Hielo</h3><p class="nivel">Nivel 78</p><p>Salas talladas en hielo de verdad. De noche se enciende la aurora boreal.</p></li>
+<li data-tipo="decor" data-zona="8"><div class="foto"><img src="img/cosas/xmas.webp" alt="" loading="lazy"></div><h3>El Gran Abeto</h3><p class="nivel">Nivel 79</p><p>Veinticinco metros, cuatro mil luces y una estrella que se ve desde el centro.</p></li>
+<li data-tipo="ride" data-zona="8"><div class="foto"><img src="img/cosas/skytower.webp" alt="" loading="lazy"></div><h3>Torre Infinito</h3><p class="nivel">Nivel 80</p><p>Una cabina de cristal que gira mientras sube ochenta metros. Desde arriba se ve todo tu imperio.</p></li>
+<li data-tipo="ride" data-zona="9"><div class="foto"><img src="img/cosas/carpets.webp" alt="" loading="lazy"></div><h3>Alfombras Voladoras</h3><p class="nivel">Nivel 81</p><p>Doce alfombras que suben, bajan y no se dejan pisar. Vienen de serie sin cinturón de la abuela.</p></li>
+<li data-tipo="shop" data-zona="9"><div class="foto"><img src="img/cosas/bazaar.webp" alt="" loading="lazy"></div><h3>El Gran Bazar</h3><p class="nivel">Nivel 82</p><p>Té, dulces, lámparas y especias. El precio es el que diga el vendedor, menos lo que digas tú.</p></li>
+<li data-tipo="ride" data-zona="9"><div class="foto"><img src="img/cosas/camels.webp" alt="" loading="lazy"></div><h3>Caravana de Camellos</h3><p class="nivel">Nivel 83</p><p>Once camellos con opinión propia dan la vuelta al oasis. El tercero escupe.</p></li>
+<li data-tipo="ride" data-zona="9"><div class="foto"><img src="img/cosas/genie.webp" alt="" loading="lazy"></div><h3>La Lámpara Maravillosa</h3><p class="nivel">Nivel 84</p><p>Un genio de ocho metros sale de la lámpara y te da vueltas. Deseos, no concede: es de atrezo.</p></li>
+<li data-tipo="ride" data-zona="9"><div class="foto"><img src="img/cosas/buggies.webp" alt="" loading="lazy"></div><h3>Buggies de las Dunas</h3><p class="nivel">Nivel 85</p><p>Ocho buggies, tres dunas y un salto. La arena de los zapatos es de regalo.</p></li>
+<li data-tipo="city" data-zona="9"><div class="foto"><img src="img/cosas/espejismo.webp" alt="" loading="lazy"></div><h3>Hotel Espejismo</h3><p class="nivel">Nivel 86</p><p>Un reloj de arena de ciento cincuenta metros. Cuando cae el último grano, toca dejar la habitación.</p></li>
+<li data-tipo="ride" data-zona="9"><div class="foto"><img src="img/cosas/dancing.webp" alt="" loading="lazy"></div><h3>Fuentes Danzarinas</h3><p class="nivel">Nivel 87</p><p>Doscientos chorros bailan con luz y música. Las tres primeras filas también se duchan.</p></li>
+<li data-tipo="ride" data-zona="9"><div class="foto"><img src="img/cosas/thieves.webp" alt="" loading="lazy"></div><h3>La Cueva de los Cuarenta Ladrones</h3><p class="nivel">Nivel 88</p><p>Un tren de vagonetas entre montones de oro. Solo hay treinta y nueve ladrones: uno está de baja.</p></li>
+<li data-tipo="ride" data-zona="9"><div class="foto"><img src="img/cosas/scorpion.webp" alt="" loading="lazy"></div><h3>El Escorpión</h3><p class="nivel">Nivel 89</p><p>Un escorpión gigante te agarra con las pinzas y luego usa la cola. La otra cola es para subir.</p></li>
+<li data-tipo="ride" data-zona="10"><div class="foto"><img src="img/cosas/planets.webp" alt="" loading="lazy"></div><h3>Carrusel de los Planetas</h3><p class="nivel">Nivel 91</p><p>Ocho planetas dan vueltas al Sol contigo dentro. Plutón también viene, pero va a su aire.</p></li>
+<li data-tipo="travel" data-zona="10"><div class="foto"><img src="img/cosas/metro3.webp" alt="" loading="lazy"></div><h3>Metro Estelar</h3><p class="nivel">Nivel 92</p><p>Última parada de la línea. Más allá hace falta otro billete.</p></li>
+<li data-tipo="shop" data-zona="10"><div class="foto"><img src="img/cosas/zerog.webp" alt="" loading="lazy"></div><h3>Café Gravedad Cero</h3><p class="nivel">Nivel 93</p><p>Batidos que brillan y hamburguesas en órbita. Agarra bien la bandeja.</p></li>
+<li data-tipo="decor" data-zona="10"><div class="foto"><img src="img/cosas/robots.webp" alt="" loading="lazy"></div><h3>Plaza de los Robots</h3><p class="nivel">Nivel 93</p><p>Un robot de seis metros saluda, cuatro pequeños barren y uno se cree un perro.</p></li>
+<li data-tipo="ride" data-zona="10"><div class="foto"><img src="img/cosas/gravity.webp" alt="" loading="lazy"></div><h3>El Anillo de la Gravedad</h3><p class="nivel">Nivel 94</p><p>Gira hasta que se te pega la espalda a la pared. Entonces se pone de pie.</p></li>
+<li data-tipo="ride" data-zona="10"><div class="foto"><img src="img/cosas/windtunnel.webp" alt="" loading="lazy"></div><h3>Ingravidez</h3><p class="nivel">Nivel 95</p><p>Un tubo de cristal con viento para volar sin avión. Quítate la peluca.</p></li>
+<li data-tipo="city" data-zona="10"><div class="foto"><img src="img/cosas/nova.webp" alt="" loading="lazy"></div><h3>Hotel Nova</h3><p class="nivel">Nivel 96</p><p>Dos torres que se retuercen alrededor de una esfera de luz. Las cortinas dan a las estrellas.</p></li>
+<li data-tipo="ride" data-zona="10"><div class="foto"><img src="img/cosas/moonbase.webp" alt="" loading="lazy"></div><h3>Base Lunar</h3><p class="nivel">Nivel 97</p><p>Seis todoterrenos entre cráteres, cúpulas y una bandera que alguien dejó torcida.</p></li>
+<li data-tipo="ride" data-zona="10"><div class="foto"><img src="img/cosas/holo.webp" alt="" loading="lazy"></div><h3>Concierto Holográfico</h3><p class="nivel">Nivel 98</p><p>La cantante mide nueve metros y está hecha de luz. Aun así desafina en directo.</p></li>
+<li data-tipo="ride" data-zona="10"><div class="foto"><img src="img/cosas/sphere.webp" alt="" loading="lazy"></div><h3>Esfera del Cosmos</h3><p class="nivel">Nivel 99</p><p>Una esfera de luces de veinte metros. Por fuera son planetas; por dentro, todo el cielo.</p></li>
+<li data-tipo="ride" data-zona="10"><div class="foto"><img src="img/cosas/rocket.webp" alt="" loading="lazy"></div><h3>El Cohete Imperio</h3><p class="nivel">Nivel 100</p><p>Cuenta atrás, fuego, humo y arriba. Baja solo, y casi siempre en el mismo sitio.</p></li>
+<li data-tipo="ride" data-zona="11"><div class="foto"><img src="img/cosas/vines.webp" alt="" loading="lazy"></div><h3>Lianas Locas</h3><p class="nivel">Nivel 101</p><p>Un árbol de quince metros gira y te lleva colgado de una liana. Gritar como Tarzán es opcional y siempre queda mal.</p></li>
+<li data-tipo="shop" data-zona="11"><div class="foto"><img src="img/cosas/stew.webp" alt="" loading="lazy"></div><h3>El Caldero del Explorador</h3><p class="nivel">Nivel 102</p><p>Guiso de la casa en hoja de plátano. El ingrediente secreto es que nadie pregunta por el ingrediente secreto.</p></li>
+<li data-tipo="ride" data-zona="11"><div class="foto"><img src="img/cosas/gorilla.webp" alt="" loading="lazy"></div><h3>El Rey Gorila</h3><p class="nivel">Nivel 103</p><p>Un gorila de diez metros te lleva de paseo en la mano. Si le das un plátano, te devuelve entero.</p></li>
+<li data-tipo="ride" data-zona="11"><div class="foto"><img src="img/cosas/flytraps.webp" alt="" loading="lazy"></div><h3>Plantas Tragonas</h3><p class="nivel">Nivel 104</p><p>Ocho plantas carnívoras giran, cierran la boca y te escupen contento. Son vegetarianas los martes.</p></li>
+<li data-tipo="decor" data-zona="11"><div class="foto"><img src="img/cosas/totems.webp" alt="" loading="lazy"></div><h3>Los Tótems que Cantan</h3><p class="nivel">Nivel 104</p><p>Cuatro tótems de piedra que cotillean entre ellos. Lo que dicen de ti, mejor no saberlo.</p></li>
+<li data-tipo="ride" data-zona="11"><div class="foto"><img src="img/cosas/butterflies.webp" alt="" loading="lazy"></div><h3>Casa de las Mariposas</h3><p class="nivel">Nivel 105</p><p>Una cúpula de cristal con cien mariposas y una orquídea más alta que tu cuñado.</p></li>
+<li data-tipo="city" data-zona="11"><div class="foto"><img src="img/cosas/amazonia.webp" alt="" loading="lazy"></div><h3>Hotel Amazonia</h3><p class="nivel">Nivel 106</p><p>Un rascacielos con bosque en cada planta. El servicio de habitaciones a veces lo hace un mono.</p></li>
+<li data-tipo="ride" data-zona="11"><div class="foto"><img src="img/cosas/rapids.webp" alt="" loading="lazy"></div><h3>Rápidos del Río Bravo</h3><p class="nivel">Nivel 107</p><p>Balsas redondas por un río que no ha firmado nada. Vuelves empapado: es parte del precio.</p></li>
+<li data-tipo="ride" data-zona="11"><div class="foto"><img src="img/cosas/zipline.webp" alt="" loading="lazy"></div><h3>Tirolina del Dosel</h3><p class="nivel">Nivel 108</p><p>De copa en copa a dieciocho metros de altura. Los frenos los puso el primo de Fermín.</p></li>
+<li data-tipo="ride" data-zona="11"><div class="foto"><img src="img/cosas/falls.webp" alt="" loading="lazy"></div><h3>La Catarata Perdida</h3><p class="nivel">Nivel 109</p><p>Barcas que suben a un templo y bajan por una catarata de diecisiete metros. El ídolo os guiña un ojo.</p></li>
+<li data-tipo="ride" data-zona="12"><div class="foto"><img src="img/cosas/elephant.webp" alt="" loading="lazy"></div><h3>El Elefante Mecánico</h3><p class="nivel">Nivel 111</p><p>Doce metros de madera, latón y vapor que pasean contigo encima. Estornuda sin avisar.</p></li>
+<li data-tipo="travel" data-zona="12"><div class="foto"><img src="img/cosas/metro4.webp" alt="" loading="lazy"></div><h3>Metro del Trueno</h3><p class="nivel">Nivel 112</p><p>La línea se alarga otra vez. El maquinista ya tiene nevera a bordo.</p></li>
+<li data-tipo="shop" data-zona="12"><div class="foto"><img src="img/cosas/forge.webp" alt="" loading="lazy"></div><h3>La Fragua de las Costillas</h3><p class="nivel">Nivel 113</p><p>Costillas al vapor de caldera y limonada con burbujas de verdad. El humo es gratis.</p></li>
+<li data-tipo="ride" data-zona="12"><div class="foto"><img src="img/cosas/tesla.webp" alt="" loading="lazy"></div><h3>La Torre del Rayo</h3><p class="nivel">Nivel 114</p><p>Vueltas alrededor de una bobina que suelta rayos de verdad. El peinado de después no se cobra.</p></li>
+<li data-tipo="decor" data-zona="12"><div class="foto"><img src="img/cosas/calliope.webp" alt="" loading="lazy"></div><h3>El Gran Órgano de Vapor</h3><p class="nivel">Nivel 114</p><p>Treinta y dos tubos, seis autómatas y una sola canción. Los vecinos ya se la saben.</p></li>
+<li data-tipo="ride" data-zona="12"><div class="foto"><img src="img/cosas/cannon.webp" alt="" loading="lazy"></div><h3>La Bala Humana</h3><p class="nivel">Nivel 115</p><p>Un cañón, una bala con asientos y una red muy grande. La red es la parte importante.</p></li>
+<li data-tipo="city" data-zona="12"><div class="foto"><img src="img/cosas/reloj.webp" alt="" loading="lazy"></div><h3>Gran Hotel Reloj</h3><p class="nivel">Nivel 116</p><p>La torre del reloj más alta de la ciudad. Da la hora, los cuartos y, a veces, la razón.</p></li>
+<li data-tipo="ride" data-zona="12"><div class="foto"><img src="img/cosas/bungee.webp" alt="" loading="lazy"></div><h3>El Salto del Trueno</h3><p class="nivel">Nivel 117</p><p>Una grúa de cuarenta metros, una goma y tú. La goma la revisan todos los días.</p></li>
+<li data-tipo="ride" data-zona="12"><div class="foto"><img src="img/cosas/irondragon.webp" alt="" loading="lazy"></div><h3>El Dragón de Hierro</h3><p class="nivel">Nivel 118</p><p>Un dragón de placas de acero que echa fuego de verdad. Le gusta que le rasquen los remaches.</p></li>
+<li data-tipo="ride" data-zona="12"><div class="foto"><img src="img/cosas/megadrop.webp" alt="" loading="lazy"></div><h3>La Caída del Trueno</h3><p class="nivel">Nivel 119</p><p>Noventa metros arriba, un silencio y abajo. Récord del mundo, según un señor con carpeta.</p></li>
+<li data-tipo="ride" data-zona="12"><div class="foto"><img src="img/cosas/timemachine.webp" alt="" loading="lazy"></div><h3>La Máquina del Tiempo</h3><p class="nivel">Nivel 120</p><p>Engranajes de quince metros, un vórtice y cuatro épocas. A veces devuelve a la gente antes de que entre.</p></li>
+  </ul>
+  <p class="botones"><button class="boton" id="mas" type="button" hidden>Ver todas</button></p>
+</section>
+
+<section class="banda roja" id="equipo">
+  <h2>Tu equipo</h2>
+  <p class="entrada">Un parque así no lo lleva una sola persona. Estos son los que dan la cara por ti.</p>
+  <div class="equipo">
+    <article><img src="img/equipo-mecanico.webp" alt="Un mecánico repara una avería entre chispas" width="720" height="720" loading="lazy"><h3>Mecánicos</h3><p>Revisan las atracciones y corren a repararlas cuando se paran.</p></article>
+    <article><img src="img/equipo-limpieza.webp" alt="Una persona de limpieza barre el paseo" width="720" height="720" loading="lazy"><h3>Limpieza</h3><p>Barren lo que la gente tira. La suciedad pone de mal humor a cualquiera.</p></article>
+    <article><img src="img/equipo-animadores.webp" alt="Un payaso hace malabares junto al carrusel" width="720" height="720" loading="lazy"><h3>Animadores</h3><p>Payasos y malabares para quien se cansa de esperar en la cola.</p></article>
+    <article><img src="img/equipo-sanitaria.webp" alt="Una sanitaria atiende a un visitante mareado" width="720" height="720" loading="lazy"><h3>Sanitarios</h3><p>Llegan con su maletín cuando alguien se marea.</p></article>
+    <article><img src="img/equipo-incendio.webp" alt="Un bombero apaga con la manguera un puesto de hamburguesas en llamas" width="720" height="720" loading="lazy"><h3>Bomberos</h3><p>Cuanto antes llegan, menos se quema.</p></article>
+    <article><img src="img/equipo-guardia.webp" alt="Una guardia de seguridad acompaña a un niño perdido" width="720" height="720" loading="lazy"><h3>Seguridad</h3><p>Persiguen a los carteristas y buscan a los niños perdidos.</p></article>
+    <article><img src="img/equipo-mano.webp" alt="Panel para elegir a la mano derecha y la mano izquierda" width="720" height="720" loading="lazy"><h3>Tus dos manos</h3><p>La derecha lleva los números y la izquierda trata con la gente. Ayudan mucho, pero vigílalas: también pueden robar o contar secretos.</p></article>
+    <article class="aviso"><h3>Se busca personal</h3><p>Desde el nivel 6 tienes oficina de recursos humanos. Contratas a gente que está paseando por el parque, negocias su sueldo y decides la jornada.</p><p>Si cobran poco o tarde, protestan, hacen huelga o se van.</p></article>
+  </div>
+</section>
+
+<section class="banda verde" id="vecinos">
+  <h2>Los vecinos que no se quieren ir</h2>
+  <p class="entrada">Son 18 y cada uno tiene su razón. También puedes llamar al ayuntamiento para que los eche, pero la gente no te lo perdona.</p>
+  <div class="tira" tabindex="0" role="region" aria-label="Los 18 vecinos">
+<article><h3>Doña Encarna</h3><p class="datos">84 años, desde el nivel 5</p><blockquote>Nací en esa cama. La cama es de 1941 y no cabe por la puerta. Así que yo tampoco.</blockquote><p><b>Lo que te pide:</b> Si me pusieras flores donde las vea desde la cocina…</p></article>
+<article><h3>Don Eusebio</h3><p class="datos">79 años, desde el nivel 9</p><blockquote>Aquí hay tomates desde antes de que hubiera tomates. ¿Tú sabes lo que tarda un tomate?</blockquote><p><b>Lo que te pide:</b> Me llegan vasos al huerto. Limpia lo tuyo y hablamos de lo mío.</p></article>
+<article><h3>Marisa</h3><p class="datos">41 años, desde el nivel 13</p><blockquote>Dos gemelos, un perro y vistas a tu montaña rusa. Oigo gritos todo el día y la mitad no son míos.</blockquote><p><b>Lo que te pide:</b> Los gemelos quieren subirse a todo. A todo, varias veces.</p></article>
+<article><h3>Paco el Chatarrero</h3><p class="datos">58 años, desde el nivel 18</p><blockquote>Esto no es chatarra, es una inversión. Y mi inversión tiene unas vistas a tu dinero estupendas.</blockquote><p><b>Lo que te pide:</b> Las piezas viejas de tus averías me las quedo yo. Tú arregla, yo recojo.</p></article>
+<article><h3>Sor Virtudes</h3><p class="datos">76 años, desde el nivel 24</p><blockquote>Quedamos una monja y cuarenta mil abejas. Votamos ayer: salió que no.</blockquote><p><b>Lo que te pide:</b> Si la gente sale de ahí contenta de verdad, me lo pensaré.</p></article>
+<article><h3>Don Casimiro</h3><p class="datos">88 años, desde el nivel 30</p><blockquote>Cuarenta y tres años de jefe de estación. Aquí el que da la salida soy yo.</blockquote><p><b>Lo que te pide:</b> Pon una línea como Dios manda, que se vea pasar y llegue a su hora.</p></article>
+<article><h3>Nico Pizarro</h3><p class="datos">45 años, desde el nivel 37</p><blockquote>Taller Pizarro. Si no hace ruido, está roto. ¿Qué te pica?</blockquote><p><b>Lo que te pide:</b> Yo respeto a quien hace gritar a la gente. Enséñame números.</p></article>
+<article><h3>Doña Perpetua</h3><p class="datos">86 años, desde el nivel 44</p><blockquote>Somos diecisiete gatos y yo. No nos hemos puesto de acuerdo en la vida, menos en una cosa: no.</blockquote><p><b>Lo que te pide:</b> Lo que sobra de tus puestos, para mis gatos. Vende mucho, que sobre mucho.</p></article>
+<article><h3>El profesor Lanuza</h3><p class="datos">71 años, desde el nivel 51</p><blockquote>Desde que encendió usted el parque he perdido dos constelaciones. Eran mías.</blockquote><p><b>Lo que te pide:</b> Si ha de haber luces, que sean buenas. Mejore eso, por favor.</p></article>
+<article><h3>Vera Montes</h3><p class="datos">52 años, desde el nivel 58</p><blockquote>Esta casa es una obra de arte sin terminar. Llevo veinte años sin terminarla. Ese es el arte.</blockquote><p><b>Lo que te pide:</b> Quiero ver caras felices de verdad. Llevo años pintándolas de memoria.</p></article>
+<article><h3>El capitán Ramallo</h3><p class="datos">82 años, desde el nivel 64</p><blockquote>El barco no se mueve de aquí. Lleva treinta años en el jardín y nunca se ha hundido.</blockquote><p><b>Lo que te pide:</b> Cuando suelte más loros de esos, avíseme. Tuve uno. Se llamaba Notario.</p></article>
+<article><h3>El abuelo Olegario</h3><p class="datos">87 años, desde el nivel 72</p><blockquote>Yo ya estaba aquí cuando no nevaba. La nieve la has traído tú. Llévatela.</blockquote><p><b>Lo que te pide:</b> Esa bola grande con luces… que gire más. Me ayuda a dormir.</p></article>
+<article><h3>La tía Remedios</h3><p class="datos">83 años, desde el nivel 83</p><blockquote>Sesenta años vendiendo agua fresca donde no la hay. Y ahora me traes tú fuentes que bailan.</blockquote><p><b>Lo que te pide:</b> Ponme un sitio en condiciones donde vender mis botijos y hablamos.</p></article>
+<article><h3>El Gran Fulgencio</h3><p class="datos">90 años, desde el nivel 89</p><blockquote>Hice desaparecer un elefante en 1962. Luego no supe hacerlo volver. A esta casa no le va a pasar.</blockquote><p><b>Lo que te pide:</b> Ese genio suyo no tiene presencia. Más humo, más brillo. ¡Que se note el oficio!</p></article>
+<article><h3>Candela Ruiz</h3><p class="datos">67 años, desde el nivel 95</p><blockquote>Vinieron en 1979 y dijeron que volverían a este jardín. A este. Con esa coordenada exacta. ¿Lo entiendes?</blockquote><p><b>Lo que te pide:</b> Si ese robot grande les hiciera señas de noche… igual aciertan esta vez.</p></article>
+<article><h3>Don Leocadio Lianas</h3><p class="datos">79 años, desde el nivel 105</p><blockquote>Cincuenta y dos años buscando una ciudad perdida. Resulta que la tenía detrás del tendedero.</blockquote><p><b>Lo que te pide:</b> Aquel gorila y yo tenemos una conversación a medias. Que esté presentable.</p></article>
+<article><h3>Blasa Tornillo</h3><p class="datos">74 años, desde el nivel 113</p><blockquote>Cuidado con el felpudo, que da corriente. Y con el gato, que es un prototipo.</blockquote><p><b>Lo que te pide:</b> Necesito un rayo un poquito más gordo para el tostador. Uno de los suyos valdría.</p></article>
+<article><h3>Justino Cucú</h3><p class="datos">88 años, desde el nivel 118</p><blockquote>Tengo ciento catorce relojes y todos dicen lo mismo: que no es hora de irse.</blockquote><p><b>Lo que te pide:</b> Esa torre va cuatro segundos atrasada. No puedo dormir sabiéndolo.</p></article>
+  </div>
+</section>
+
+<section class="banda pizarra" id="empresa">
+  <h2>También es una empresa</h2>
+  <div class="dos">
+    <div class="oficina">
+      <h3>El banco</h3><p>Con sucursal, la gente paga con tarjeta y gasta más. A cambio hay comisiones, datáfonos que fallan y algún fraude.</p>
+      <h3>El ayuntamiento</h3><p>Hay elecciones, leyes nuevas y peleas políticas que te cambian los impuestos y el sueldo mínimo.</p>
+      <h3>La prensa</h3><p>El plató de Canal Feria TV cuenta lo que ha pasado y conecta en directo con lo que está pasando.</p>
+      <h3>La fama</h3><p>Sube y baja con cada cosa que ocurre, y de ella depende cuánta gente viene mañana.</p>
+      <h3>El tablero de control</h3><p>Reúne en una pantalla lo que va bien, lo que va mal y lo que te toca decidir hoy.</p>
+      <h3>La ciudad</h3><p>Ocho hoteles, cuatro paradas de metro, taxis, autobuses y un aeropuerto que empieza siendo una pista de tierra.</p>
+    </div>
+    <div class="tabla">
+      <table>
+        <caption>Negocios que puedes comprar</caption>
+        <thead><tr><th scope="col">Negocio</th><th scope="col">Nivel</th><th scope="col">Cuesta</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Carritos de algodón</th><td>4</td><td>1.500 €</td></tr>
+<tr><th scope="row">Foto de recuerdo</th><td>6</td><td>4.000 €</td></tr>
+<tr><th scope="row">Taller de peluches</th><td>9</td><td>10.000 €</td></tr>
+<tr><th scope="row">Radio Carrusel</th><td>12</td><td>22.000 €</td></tr>
+<tr><th scope="row">Heladería del Muelle</th><td>15</td><td>35.000 €</td></tr>
+<tr><th scope="row">Chocolatería Don Churro</th><td>18</td><td>45.000 €</td></tr>
+<tr><th scope="row">Globos y Cometas, S. L.</th><td>22</td><td>60.000 €</td></tr>
+<tr><th scope="row">Barco de paseo</th><td>26</td><td>80.000 €</td></tr>
+<tr><th scope="row">Revista La Noria</th><td>30</td><td>100.000 €</td></tr>
+<tr><th scope="row">Escuela de circo</th><td>34</td><td>130.000 €</td></tr>
+<tr><th scope="row">Estudio de dibujos</th><td>40</td><td>170.000 €</td></tr>
+<tr><th scope="row">Feria Club de Fútbol</th><td>46</td><td>230.000 €</td></tr>
+<tr><th scope="row">Aerolínea Nube Rosa</th><td>52</td><td>320.000 €</td></tr>
+<tr><th scope="row">Parque hermano en la costa</th><td>58</td><td>450.000 €</td></tr>
+<tr><th scope="row">Cruceros La Sirena</th><td>64</td><td>620.000 €</td></tr>
+<tr><th scope="row">Fábrica de turrón</th><td>72</td><td>850.000 €</td></tr>
+<tr><th scope="row">Museo de la Feria</th><td>78</td><td>1.100.000 €</td></tr>
+        </tbody>
+      </table>
+      <p>Dan renta todos los días. Se pueden mejorar y también vender.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fiestas" id="fiestas">
+  <img class="fondo" src="img/captura-6.webp" alt="" width="1920" height="1080" loading="lazy">
+  <div class="banda">
+    <h2>Siempre hay algo que celebrar</h2>
+    <h3>Festivales que organizas</h3>
+    <p>Eliges cuál y cuánto te gastas. Si aciertas con el tiempo y con lo que la gente viene a ver, llenas la caja. Si no, pierdes lo invertido.</p>
+    <ul class="festivales">
+<li><b>Fiesta del Verano</b> <span>Nivel 62. Pide sol y agua.</span></li>
+<li><b>Semana Pirata</b> <span>Nivel 64. Aguanta casi cualquier tiempo.</span></li>
+<li><b>Feria de Abril</b> <span>Nivel 66. Farolillos, y que no llueva.</span></li>
+<li><b>Carnaval</b> <span>Nivel 68. Cuanta más gente, mejor.</span></li>
+<li><b>Noche de Difuntos</b> <span>Nivel 70. La niebla y las nubes ayudan.</span></li>
+<li><b>Navidad en el parque</b> <span>Nivel 73. Mejor con frío. Nieva en todo el parque.</span></li>
+<li><b>Las Mil y Una Noches</b> <span>Nivel 84. Faroles y alfombras. La lluvia lo apaga todo.</span></li>
+<li><b>Semana del Espacio</b> <span>Nivel 95. Mejor con el cielo despejado.</span></li>
+<li><b>La Gran Safari</b> <span>Nivel 107. La lluvia no molesta: es selva.</span></li>
+<li><b>Feria de los Inventos</b> <span>Nivel 117. Con tormenta la Torre del Rayo luce el doble.</span></li>
+    </ul>
+    <h3>Cosas que pasan solas</h3>
+    <p>Como mucho una al día, y nunca en mitad de una emergencia.</p>
+    <ul class="fichas">
+      <li>Suelta de globos</li><li>Cumpleaños</li><li>Excursión del cole</li><li>Avioneta con pancarta</li><li>Pedida de mano</li><li>Fuegos artificiales</li><li>Un famoso de paseo</li><li>Gran desfile</li><li>Globos aerostáticos sobre el lago</li><li>Paseo de pingüinos</li><li>Aurora boreal</li><li>Lluvia de estrellas</li><li>Un ovni</li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda papel" id="capturas">
+  <h2>Capturas</h2>
+  <p class="entrada">Imágenes sacadas del juego. Pulsa una para verla en grande.</p>
+  <div class="capturas">
+    <a href="img/captura-1.webp"><img src="img/mini-captura-1.webp" alt="El castillo y la gran noria en el centro del parque" width="800" height="450" loading="lazy"></a>
+    <a href="img/captura-2.webp"><img src="img/mini-captura-2.webp" alt="Mejorando el Carrusel Real desde su panel" width="800" height="450" loading="lazy"></a>
+    <a href="img/captura-3.webp"><img src="img/mini-captura-3.webp" alt="El Kraken levanta un barco pirata con sus tentáculos" width="800" height="450" loading="lazy"></a>
+    <a href="img/captura-4.webp"><img src="img/mini-captura-4.webp" alt="El Rey Gorila lleva a los visitantes en las manos" width="800" height="450" loading="lazy"></a>
+    <a href="img/captura-5.webp"><img src="img/mini-captura-5.webp" alt="Un payaso hace malabares junto al carrusel" width="800" height="450" loading="lazy"></a>
+    <a href="img/captura-6.webp"><img src="img/mini-captura-6.webp" alt="Fuegos artificiales sobre el parque de noche" width="800" height="450" loading="lazy"></a>
+  </div>
+  <dialog id="visor" aria-label="Captura ampliada"><img alt=""><button class="boton" type="button">Cerrar</button></dialog>
+</section>
+
+<section class="banda papel junto" id="preguntas">
+  <div class="dos">
+    <div>
+      <h2>Preguntas</h2>
+      <details open><summary>¿Dónde se puede comprar?</summary><p>Todavía no está a la venta. Cuando tenga página en las tiendas, el enlace estará en esta web.</p></details>
+      <details><summary>¿Para qué plataforma es?</summary><p>Para PC con Windows.</p></details>
+      <details><summary>¿En qué idioma está?</summary><p>En español.</p></details>
+      <details><summary>¿Puedo colocar las atracciones donde quiera?</summary><p>No. Cada cosa tiene su sitio y tú decides qué mejoras, en qué orden y cuándo compras más terreno.</p></details>
+      <details><summary>Nunca he jugado a algo así. ¿Me perderé?</summary><p>Anselmo explica lo básico paso a paso al empezar y avisa cuando aparece algo nuevo. Si ya sabes, puedes saltarlo; si se te olvida, puedes repetirlo.</p></details>
+      <details><summary>¿Se puede perder?</summary><p>Te puedes arruinar un poco. Si no pagas llegan cartas del banco, embargos y huelgas, y hay que levantar cabeza.</p></details>
+      <details><summary>¿Hay un modo sin presión?</summary><p>Sí. La partida de pruebas tiene todo abierto y dinero sin límite. Va aparte de tus seis huecos de guardado.</p></details>
+      <details><summary>¿Y si mi ordenador va justo?</summary><p>En Ajustes hay cuatro niveles de calidad (Baja, Media, Alta y Ultra) y escalado FSR para ganar fluidez.</p></details>
+    </div>
+    <div>
+      <h2>Controles</h2>
+      <dl class="teclas">
+        <div><dt><kbd>Clic</kbd></dt><dd>Elegir y mejorar cualquier cosa</dd></div>
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Mover la cámara (también con las flechas)</dd></div>
+        <div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Girar (o arrastrar con el botón derecho)</dd></div>
+        <div><dt><kbd>Rueda</kbd></dt><dd>Acercarse y alejarse</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Mejorar lo que tienes abierto</dd></div>
+        <div><dt><kbd>L</kbd></dt><dd>Ver todas las etiquetas</dd></div>
+        <div><dt><kbd>H</kbd></dt><dd>Ver el humor de la gente</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>El tiempo que va a hacer</dd></div>
+        <div><dt><kbd>P</kbd></dt><dd>Hacer una foto</dd></div>
+        <div><dt><kbd>F5</kbd></dt><dd>Guardar la partida</dd></div>
+        <div><dt><kbd>F11</kbd></dt><dd>Pantalla completa</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="toldo" aria-hidden="true"></div>
+<footer class="banda noche">
+  <p class="marca">Theme Park Empire</p>
+  <p>Hecho con <a href="https://godotengine.org">Godot Engine</a>. Todas las imágenes y los vídeos de esta web están sacados del juego.</p>
+  <details class="creditos"><summary>Créditos y licencias</summary>
+<p>Theme Park Empire usa arte y sonido de personas que los comparten con licencia libre. Gracias a todas.</p>
+<h3>Música</h3>
+<ul>
+<li>«Inflection», de Scott Buckley. Licencia CC-BY 4.0. Recortada y mezclada con efectos en el tráiler. <a href="https://www.scottbuckley.com.au/library/inflection/">scottbuckley.com.au</a></li>
+<li>«Spectacle Carousel», de 3xBlast. Licencia CC-BY 3.0. <a href="https://opengameart.org/content/spectacle-carousel">opengameart.org</a></li>
+<li>«Strawberry Jam», de Jan125. Licencia CC-BY 4.0. <a href="https://opengameart.org/content/strawberry-jam">opengameart.org</a></li>
+<li>«Carnival Rides», de Écrivain. Licencia CC0. <a href="https://opengameart.org/content/carnival-rides">opengameart.org</a></li>
+<li>«Production Theme Intro [Epic Orchestra]», de nene. Licencia CC0. <a href="https://opengameart.org/content/production-theme-intro-epic-orchestra">opengameart.org</a></li>
+<li>«Short Jingle», de OO. Licencia CC0. <a href="https://opengameart.org/content/short-jingle">opengameart.org</a></li>
+<li>«Adventure Intro Title [Cinematic, Epic]», de nene. Licencia CC0. <a href="https://opengameart.org/content/adventure-intro-title-cinematic-epic">opengameart.org</a></li>
+<li>«The Field Of Dreams», de pauliuw. Licencia CC0. <a href="https://opengameart.org/content/the-field-of-dreams">opengameart.org</a></li>
+<li>«Sunset Plains», de Yoiyami. Licencia CC0. <a href="https://opengameart.org/content/sunset-plains">opengameart.org</a></li>
+<li>«Beautiful Forest [Orchestra]», de nene. Licencia CC0. <a href="https://opengameart.org/content/beautiful-forest-orchestra">opengameart.org</a></li>
+</ul>
+<h3>Sonido</h3>
+<ul>
+<li>«Free Crowd Cheering Sounds», de Gregor Quendel. Licencia CC-BY 4.0. Recortado y con el volumen ajustado. <a href="https://opengameart.org/content/free-crowd-cheering-sounds">opengameart.org</a></li>
+<li>«Applause», de Blender Foundation. Licencia CC-BY 3.0. Recortado y con el volumen ajustado. <a href="https://opengameart.org/content/applause">opengameart.org</a></li>
+<li>«Crowd Shouting/Speaking Ambience», de StarNinjas. Licencia CC0. <a href="https://opengameart.org/content/crowd-shoutingspeaking-ambience">opengameart.org</a></li>
+<li>«Park Ambiences», de Thimras. Licencia CC0. <a href="https://opengameart.org/content/park-ambiences">opengameart.org</a></li>
+<li>«Thunder, Very Close, Rain, 01.wav», de InspectorJ (www.jshaw.co.uk). Licencia CC-BY 3.0. Recortado y con el volumen ajustado. <a href="https://opengameart.org/content/thunder-very-close-rain-01">opengameart.org</a></li>
+<li>«Rain + Long Thunder», de WuxiaScrub. Licencia CC0. <a href="https://opengameart.org/content/rain-long-thunder">opengameart.org</a></li>
+<li>«Rain (loopable)», de Ylmir. Licencia CC0. <a href="https://opengameart.org/content/rain-loopable">opengameart.org</a></li>
+<li>«wind1», de Luke.RUSTLTD. Licencia CC0. <a href="https://opengameart.org/content/wind1">opengameart.org</a></li>
+<li>«Sirens and Alarm Noise», de aquinn. Licencia CC0. <a href="https://opengameart.org/content/sirens-and-alarm-noise">opengameart.org</a></li>
+<li>«Fireplace Sound loop», de PagDev. Licencia CC0. <a href="https://opengameart.org/content/fireplace-sound-loop">opengameart.org</a></li>
+<li>«25 CC0 bang / firework SFX», de rubberduck. Licencia CC0. <a href="https://opengameart.org/content/25-cc0-bang-firework-sfx">opengameart.org</a></li>
+<li>«40 CC0 water / splash / slime SFX», de rubberduck. Licencia CC0. <a href="https://opengameart.org/content/40-cc0-water-splash-slime-sfx">opengameart.org</a></li>
+<li>«Crash Collision», de qubodup. Licencia CC0. <a href="https://opengameart.org/content/crash-collision">opengameart.org</a></li>
+<li>«T-rex Calls», de CaveboyTup. Licencia CC0. <a href="https://opengameart.org/content/t-rex-calls">opengameart.org</a></li>
+<li>«Interface Sounds», de Kenney. Licencia CC0. <a href="https://kenney.nl/assets/interface-sounds">kenney.nl</a></li>
+</ul>
+<h3>Letras</h3>
+<ul>
+<li>Ranchers, de Impallari Type. Licencia SIL Open Font 1.1. <a href="https://fonts.google.com/specimen/Ranchers">fonts.google.com</a></li>
+<li>Boogaloo, de John Vargas Beltrán. Licencia SIL Open Font 1.1. <a href="https://fonts.google.com/specimen/Boogaloo">fonts.google.com</a></li>
+<li>Patrick Hand, de Patrick Wagesreiter. Licencia SIL Open Font 1.1. <a href="https://fonts.google.com/specimen/Patrick+Hand">fonts.google.com</a></li>
+</ul>
+<h3>Materiales y objetos</h3>
+<ul>
+<li>Piedras, ladrillos, maderas, telas, papeles, hojas y fachadas de edificios escaneados, de ambientCG. Licencia CC0. <a href="https://ambientcg.com">ambientcg.com</a></li>
+<li>Flores, helechos, rocas, bancos, farolas, barriles, estatuas, muebles del plató, galeones, bustos, carrito de café y demás objetos, de Poly Haven y sus artistas. Licencia CC0. <a href="https://polyhaven.com">polyhaven.com</a></li>
+<li>Cuerpos, caras, pelo y ropa de las personas: a partir del modelo y los paquetes de la comunidad de MakeHuman, modificados para el juego. Licencia CC0. <a href="http://www.makehumancommunity.org">makehumancommunity.org</a> y <a href="https://github.com/makehumancommunity/makehuman">github.com</a></li>
+<li>Cielos fotografiados: «Kloofendal 48d Partly Cloudy», «Belfast Sunset», «Kloofendal Overcast» y «Qwantani Night», de Poly Haven y sus artistas. Licencia CC0. <a href="https://polyhaven.com/hdris">polyhaven.com</a></li>
+</ul>
+<h3>Motor</h3>
+<ul>
+<li>Godot Engine, de Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT. <a href="https://godotengine.org/license">godotengine.org</a></li>
+</ul>
+<h3>Letra de los textos de esta web</h3><ul><li>Rubik, de Hubert and Fischer y colaboradores. Licencia SIL Open Font 1.1. <a href="https://fonts.google.com/specimen/Rubik">fonts.google.com</a></li></ul>
+  </details>
+  <p><a href="#inicio">Volver arriba</a></p>
+</footer>
+<script type="application/json" id="niveles">{"fotos": [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120], "pasos": [["Abre las puertas", 1120, "Llegan: Entrada, Caminos, Jardines, Carrusel Real, Perritos Don Leo, Aseos, Aparcamiento"], ["Con sed no hay fiesta", 1632, "Llegan: Refrescos Burbuja, Estación de Autobuses"], ["Vueltas y más vueltas", 2160, "Llegan: Tazas Locas, Equipo de Limpieza, Aeropuerto"], ["Vistas de altura", 2728, "Llegan: Noria Mirador, Parada de Taxis, Taller Mecánico, Hotel Feria"], ["Algo dulce", 3220, "Llegan: Helados Aurora, Los Animadores, Canal Feria TV"], ["Al abordaje", 3936, "Llegan: Galeón Bravo, Recursos Humanos"], ["El corazón del parque", 4680, "Llegan: Fuente Imperial, Comisaría de Policía"], ["Vértigo", 5292, "Llegan: Central Eléctrica, Torre Vértigo"], ["Servicio impecable", 5936, "Llega: Hospital"], ["Choques y risas", 8120, "Llegan: Coches de Choque, Banco La Confianza"], ["La primera montaña rusa", 15180, "Llegan: Montaña rusa, Enfermería"], ["Mesa para doce", 16128, "Llegan: Depósito de Agua, La Buena Mesa"], ["Volar en círculos", 17400, "Llegan: Sillas del Viento, Parque de Bomberos"], ["El despertar del Dragón", 19032, "Llega: Puesto de Seguridad"], ["Huele a palomitas", 20088, "Llegan: Palomitas Pop, Gran Hotel Oasis"], ["Por encima de todo", 21168, "Llega: Globo Mirador"], ["Sopla la Brisa", 22880, ""], ["Cabeza abajo", 24752, ""], ["El símbolo del imperio", 27528, "Llega: León Dorado"], ["Leyenda", 30720, ""], ["¡Un médico, por favor!", 31872, ""], ["Donde hay humo…", 33024, "Llega: Nubes de Azúcar"], ["Ocho brazos", 34176, "Llega: El Pulpo"], ["Dulce como una nube", 35328, ""], ["Ojos en todas partes", 36480, "Llega: Merendero"], ["¿Quién anda ahí?", 37632, "Llegan: Casa del Terror, Torre Imperio"], ["Prohibido entrar con zapatos", 38784, "Llega: Castillo Hinchable"], ["De punta a punta", 39936, "Llega: Teleférico"], ["Mañana, sol y nubes", 41088, "Llega: Estación Meteorológica"], ["¡Al agua!", 42240, "Llega: Río Bravo"], ["A la hora en punto", 43392, "Llegan: Torre del Reloj, Churrería Doña Pura"], ["Salta la chispa", 44544, ""], ["Que empiece el espectáculo", 45696, "Llega: Gran Escenario"], ["Corre la lava", 46848, "Llega: Hamburguesas Rayo"], ["Del revés", 48000, "Llega: El Martillo"], ["Una partida más", 49152, "Llega: Salón Recreativo"], ["Entra en erupción", 50304, "Llegan: Molino Viejo, Metro del Norte"], ["Un recuerdo para siempre", 51456, "Llega: Tienda de Recuerdos"], ["Más alto todavía", 52608, ""], ["Érase una vez", 53760, "Llega: Castillo de Cuento"], ["A treinta y tres revoluciones", 54144, "Llega: Disco Infernal"], ["¿Por dónde se sale?", 54528, "Llega: Laberinto de Setos"], ["La curva que no perdona", 54912, "Llega: Karts La Curva"], ["El horno del Vesubio", 55296, "Llega: Pizzería Vesubio"], ["Tres, dos, uno…", 55680, "Llega: Misión Espacial"], ["De cabeza al agua", 56064, "Llega: Toboganes Locos"], ["Frío en agosto", 56832, "Llegan: Pista de Hielo, Café París"], ["Veinte mil leguas", 57600, "Llega: Acuario Abisal"], ["Se levanta el Cierzo", 57984, ""], ["El agua que baila", 58752, "Llega: Fuentes Bailarinas"], ["La noche de Saturno", 59136, "Llegan: Observatorio, La Golosa"], ["La maldición", 59520, "Llega: Pirámide Maldita"], ["Llega la Galerna", 59904, "Llega: La Hélice"], ["Quince hombres sobre el cofre", 60288, "Llega: Minigolf Pirata"], ["Sesenta y cinco millones de años", 60672, "Llega: Valle de los Dinosaurios"], ["Pasen y vean", 61056, "Llega: Circo Estelar"], ["Hasta las nubes", 61824, "Llega: El Tirachinas"], ["Nace la Leyenda", 62208, "Llega: ¡El Ovni!"], ["El parque desde el cielo", 62592, "Llega: Dirigible Imperial"], ["La corona del imperio", 62976, "Llega: Gran Rueda Imperial"], ["¡Tierra a la vista!", 69120, "Llega: Batalla Naval"], ["Próxima estación, el mar", 69504, "Llegan: Coco Loco, Metro de la Bahía"], ["Loros en la costa", 69888, "Llega: Loros Voladores"], ["El mejor pescadito", 70272, "Llega: La Perla Frita"], ["Una luz en la bahía", 70656, "Llega: Faro del Fin del Mundo"], ["Veinte mil leguas", 71040, "Llega: Nautilus"], ["Cosa de monos", 71424, "Llega: Fuerte de los Monos"], ["Viajeros al tren", 71808, "Llega: Monorraíl del Norte"], ["¡Que viene el Kraken!", 72192, "Llega: El Kraken"], ["La furia del mar", 72576, ""], ["Empieza a nevar", 73344, "Llega: La Bola de Nieve"], ["Chocolate con nubes", 73728, "Llega: El Iglú Goloso"], ["Vecinos de etiqueta", 74112, "Llega: Colonia de Pingüinos"], ["Sin frenos", 74496, "Llega: Trineos Locos"], ["Algo peludo se mueve", 74880, "Llega: La Guarida del Yeti"], ["Con vistas a la cumbre", 75264, "Llegan: Refugio del Abeto, Hotel Cumbre Dorada"], ["Más difícil todavía", 75648, "Llega: Arena Explosiva"], ["El palacio que no se derrite", 76032, "Llega: Palacio de Hielo"], ["Siempre es Navidad", 76416, "Llega: El Gran Abeto"], ["Hasta el infinito", 76800, "Llega: Torre Infinito"], ["¿Y toda esta arena?", 81408, "Llega: Alfombras Voladoras"], ["Regatear es gratis", 81792, "Llega: El Gran Bazar"], ["El tercero escupe", 82176, "Llega: Caravana de Camellos"], ["Tres deseos por persona", 82560, "Llega: La Lámpara Maravillosa"], ["Dunas a todo gas", 85632, "Llega: Buggies de las Dunas"], ["Un espejismo con ascensor", 86400, "Llega: Hotel Espejismo"], ["El agua también baila", 87168, "Llega: Fuentes Danzarinas"], ["Ábrete, sésamo", 87936, "Llega: La Cueva de los Cuarenta Ladrones"], ["Mucho ojo con la cola", 88704, "Llega: El Escorpión"], ["El viento del desierto", 89472, ""], ["Se acaba la arena, empieza el cielo", 89856, "Llega: Carrusel de los Planetas"], ["Próxima estación, la Luna", 90240, "Llega: Metro Estelar"], ["Agarra bien la bandeja", 90624, "Llegan: Café Gravedad Cero, Plaza de los Robots"], ["Pegados a la pared", 91008, "Llega: El Anillo de la Gravedad"], ["Caer hacia arriba", 91392, "Llega: Ingravidez"], ["Habitaciones con estrellas", 91776, "Llega: Hotel Nova"], ["Un pequeño paso", 94464, "Llega: Base Lunar"], ["La cantante es de luz", 94848, "Llega: Concierto Holográfico"], ["El cielo, de cerca", 95232, "Llega: Esfera del Cosmos"], ["Tres, dos, uno", 95616, "Llega: El Cohete Imperio"], ["Bienvenidos a la selva", 100224, "Llega: Lianas Locas"], ["No preguntes qué lleva", 100608, "Llega: El Caldero del Explorador"], ["Tiene buena mano", 100992, "Llega: El Rey Gorila"], ["No des de comer a las plantas", 101376, "Llegan: Plantas Tragonas, Los Tótems que Cantan"], ["Cien mariposas en el estómago", 101760, "Llega: Casa de las Mariposas"], ["Un bosque con ascensor", 102144, "Llega: Hotel Amazonia"], ["Trae ropa de repuesto", 104448, "Llega: Rápidos del Río Bravo"], ["Los frenos del primo", 104832, "Llega: Tirolina del Dosel"], ["El ídolo guiña un ojo", 105216, "Llega: La Catarata Perdida"], ["La serpiente más larga", 109824, ""], ["Doce metros y estornuda", 110208, "Llega: El Elefante Mecánico"], ["Fin de trayecto, otra vez", 110592, "Llega: Metro del Trueno"], ["Donde hay humo hay costillas", 110976, "Llega: La Fragua de las Costillas"], ["Ese pelo no es normal", 111360, "Llegan: La Torre del Rayo, El Gran Órgano de Vapor"], ["Lo importante es la red", 112512, "Llega: La Bala Humana"], ["Siempre en punto", 112896, "Llega: Gran Hotel Reloj"], ["La goma está revisada", 113280, "Llega: El Salto del Trueno"], ["Ronronea como una fábrica", 113664, "Llega: El Dragón de Hierro"], ["El señor de la carpeta", 116736, "Llega: La Caída del Trueno"], ["Ayer es mañana", 117504, "Llega: La Máquina del Tiempo"]]}</script>
+<script src="web.js"></script>
+</body>
+</html>
