@@ -200,3 +200,7 @@ body{font-size:16px}
 .teclas div{grid-template-columns:166px minmax(0,1fr)}kbd{min-width:34px;margin-right:3px;padding:3px 7px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#descargar .botones{margin:26px 0 18px}
+#descargar ol{margin:12px 0 0;padding-left:1.3em}
+#descargar li+li{margin-top:10px}
