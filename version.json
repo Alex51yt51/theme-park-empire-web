@@ -1,0 +1,16 @@
+[
+ {
+  "n": 1,
+  "name": "1.1",
+  "date": "31 de diciembre de 2026",
+  "notes": [
+   "El juego se actualiza solo: al abrirlo busca si hay una versión nueva, la descarga y te cuenta lo que ha cambiado.",
+   "La gente se reparte por todo el parque. Entra la que cabe en tus caminos, sin atascos en los cruces.",
+   "Atracciones, puestos y teleférico sin gente que atraviese las cosas.",
+   "El agua, la paja, los troncos y las piedras se ven más naturales.",
+   "El juego va más fluido y con menos parones."
+  ],
+  "commit": "5b55a3b12cb5fb6d8b8b5287e420b0214d175f5d",
+  "engine": "4.8.stable.official.6b1d9928d"
+ }
+]
